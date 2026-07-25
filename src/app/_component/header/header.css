@@ -1,0 +1,25 @@
+.menu {
+  position: fixed;
+  top: 75px;
+  left: 0px;
+  right: 0px;
+  padding: 20px;
+  height: 0;
+  font-size: 21px;
+  overflow: hidden;
+
+  transition: height 0.5s ease-in-out;
+}
+.menu.open {
+  height: 100%;
+}
+.drop-down ul li {
+  border-bottom: 1px solid #000;
+  padding-bottom: 25px;
+  padding-top: 25px;
+}
+/* 
+          className={`fixed left-0.5 w-full h-0 mt-[75px] text-2xl *:mb-10 ml-4
+transition-transform duration-1000 ease-in-out
+${isOpen ? "h-full" : "h-0"}`}
+*/

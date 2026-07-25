@@ -1,26 +1,116 @@
 @import "tailwindcss";
-
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+* {
+  box-sizing: border-box;
+}
+body {
+  background: #fff;
+}
+/* ── Layout ── */
+.stats-row {
+  display: flex;
+  flex-direction: row; /* force horizontal */
+  gap: 1.5rem;
+  padding: 3rem 2rem;
+  justify-content: center;
+  align-items: stretch;
+  width: 100%;
+  box-sizing: border-box;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+.stat-card {
+  flex: 1 1 0; /* all cards share space equally */
+  min-width: 0; /* prevent overflow */
+
+  border-radius: 16px;
+  padding: 2.5rem 2rem;
+  overflow: hidden;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+.card-inner {
+  position: relative;
+  height: 4rem;
+  overflow: hidden;
+}
+
+/* ── Text base ── */
+.card-text {
+  display: block;
+  position: absolute;
+  width: 100%;
+  font-family: "Inter", sans-serif;
+  line-height: 1.4;
+}
+
+.card-title {
+  font-size: 1.5rem; /* bigger title */
+  font-weight: 700;
+  color: black;
+  top: 0;
+}
+
+.card-desc {
+  font-size: 1rem; /* bigger description */
+  font-weight: 400;
+  color: black;
+  top: 0;
+}
+
+/* ── Visibility helpers ── */
+.hidden {
+  opacity: 0;
+  transform: translateY(110%);
+  pointer-events: none;
+}
+
+/* ── Keyframes ── */
+@keyframes slideOutUp {
+  from {
+    opacity: 1;
+    transform: translateY(0%);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-110%);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@keyframes slideInUp {
+  from {
+    opacity: 0;
+    transform: translateY(110%);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0%);
+  }
+}
+
+/* ── Animation classes ── */
+.slide-out-up {
+  animation: slideOutUp 0.55s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+.slide-in-up {
+  animation: slideInUp 0.55s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+/* ── Responsive: stack on small screens only ── */
+@media (max-width: 640px) {
+  .stats-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .stat-card {
+    width: 100%;
+  }
+}
+.user-header {
+  box-shadow: 0 -1px 3px #000000bf;
+}
+/* * {
+  border: 1px solid red !important;
+} */
+.overview .card {
+  box-shadow: 0px 0 15px -1px #00000014;
 }

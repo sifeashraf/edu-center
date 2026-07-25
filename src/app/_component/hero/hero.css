@@ -1,0 +1,23 @@
+.hero-image {
+  position: relative;
+}
+
+.hero-image::before {
+  content: "";
+
+  position: absolute;
+  /* inset: -80px; */
+  top: -80px;
+  left: -80px;
+  bottom: -80px;
+  right: 0;
+  z-index: -1;
+  pointer-events: none;
+
+  background:
+    radial-gradient(at 0, #8b5cf638 107%, #8b5cf61a 144%, #0000 70%),
+    radial-gradient(at top, #8b5cf62e 147%, #0000 153%),
+    radial-gradient(at bottom, #8b5cf61f 96%, #0000 70%);
+
+  filter: blur(70px);
+}
